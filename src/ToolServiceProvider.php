@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Nova\Events\ServingNova;
 use Laravel\Nova\Http\Middleware\Authenticate;
+use Laravel\Nova\Http\Middleware\Authorize as NovaAuthorize;
 use Laravel\Nova\Nova;
 use Naif\Chatgpt\Http\Middleware\Authorize;
 
@@ -59,10 +60,10 @@ class ToolServiceProvider extends ServiceProvider
             return;
         }
 
-        Nova::router(['nova', Authenticate::class, Authorize::class], 'chatgpt')
+        Nova::router(['nova', Authenticate::class, NovaAuthorize::class, Authorize::class], 'chatgpt')
             ->group(__DIR__ . '/../routes/inertia.php');
 
-        Route::middleware(['nova', Authorize::class])
+        Route::middleware(['nova', Authenticate::class, NovaAuthorize::class, Authorize::class])
             ->prefix('nova-vendor/chatgpt')
             ->group(__DIR__ . '/../routes/api.php');
     }

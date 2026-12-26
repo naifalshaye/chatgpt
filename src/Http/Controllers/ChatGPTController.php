@@ -20,8 +20,7 @@ class ChatGPTController extends Controller
             }
 
             // Make the API call
-            $response = Http::withoutVerifying()
-                ->withHeaders([
+            $response = Http::withHeaders([
                     'Authorization' => 'Bearer ' . Config::get('chatgpt-nova4.chatgpt_api_key'),
                     'Content-Type' => 'application/json',
                 ])
