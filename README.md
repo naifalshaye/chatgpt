@@ -1,5 +1,8 @@
 ### Laravel Nova 4 ChatGPT Integration Tool
 
+> **Not supported anymore.** This package is no longer maintained and will not receive updates.
+> OpenAI has shut down the models it uses by default (gpt-3.5-turbo and gpt-4), and the latest install was on August 4, 2025, so it is no longer worth maintaining.
+
 A Laravel Nova 4 ChatGPT Integration Tool combines Laravel Nova 4 with the ChatGPT API. 
 
 ## Features
